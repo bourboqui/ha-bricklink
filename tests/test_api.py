@@ -113,6 +113,7 @@ async def test_inventory(
     assert [lot.lot_id for lot in lots] == ["1", "2"]
     assert lots[0].unit_cost == Decimal("0.0100")
     assert lots[0].condition == "new" and lots[0].listed
+    # BrickLink's 0.0000 means no cost was entered.
     assert lots[1].unit_cost is None
     assert lots[1].condition == "used" and not lots[1].listed
     # A short page ends paging after one call.

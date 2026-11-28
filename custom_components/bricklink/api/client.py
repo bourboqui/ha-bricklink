@@ -106,10 +106,22 @@ def parse_lot(raw: Mapping[str, Any]) -> Lot:
         lot_id=str(raw["inventory_id"]),
         quantity=_int(raw.get("quantity")) or 0,
         unit_price=_decimal(raw.get("unit_price")),
-        unit_cost=_decimal(raw.get("my_cost")),
+        unit_cost=_cost(raw.get("my_cost")),
         condition=condition,
         listed=not bool(raw.get("is_stock_room")),
     )
+
+
+def _cost(value: Any) -> Decimal | None:
+    """Return a lot's My Cost, treating 0 as not set.
+
+    BrickLink reports 0.0000 for lots where no cost was entered, so a real
+    zero cost cannot be told apart from a missing one. Treating 0 as missing
+    matches Brick Owl, which returns null. Flagged for review in
+    docs/BUILD_PLAN.md.
+    """
+    cost = _decimal(value)
+    return cost if cost else None
 
 
 class BrickLinkClient:

@@ -86,7 +86,7 @@ entity settings.
 |---|---|---|
 | Inventory lots / pieces | on | |
 | Inventory value | on | Quantity × listed unit price |
-| Inventory cost basis | on | Quantity × *My Cost*; `lots_with_cost` attribute |
+| Inventory cost basis | on | Quantity × *My Cost*; `lots_with_cost` attribute. A *My Cost* of 0 counts as not set (see below), so this sensor only appears once some lots have a cost |
 | New / used pieces in inventory | off | |
 | Unlisted lots / pieces | off | Lots in your stockroom |
 
@@ -116,11 +116,20 @@ match yours.
 ## API usage
 
 BrickLink allows 5,000 calls a day. One order refresh costs one call (two with
-inbound tracking); one inventory refresh costs one call per 500 lots. At the
-defaults that is about 300 calls a day for a store under 500 lots.
+inbound tracking). BrickLink returns the whole inventory in one response, so
+an inventory refresh costs two calls (the second confirms there is nothing
+more). At the defaults that is about 300 calls a day.
 
 Only orders that are not *filed* on BrickLink are read, so filing finished
 orders keeps the responses small.
+
+## Known limitations
+
+* **Zero cost counts as no cost.** BrickLink reports a *My Cost* of 0 for
+  lots where you never entered one, so a lot that really cost nothing cannot
+  be told apart from one with no cost. The integration treats 0 as not set,
+  matching Brick Owl. Lots at 0 are left out of the cost basis and of
+  `lots_with_cost`. This may be revisited.
 
 ## Troubleshooting
 
