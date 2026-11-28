@@ -27,6 +27,10 @@ _LOGGER = logging.getLogger(__name__)
 
 BASE_URL = "https://api.bricklink.com/api/store/v1"
 REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=60)
+# Identify the tool to BrickLink. Keep the version in step with
+# manifest.json (a test checks this).
+VERSION = "0.1.0"
+USER_AGENT = f"ha-bricklink/{VERSION} (+https://github.com/bourboqui/ha-bricklink)"
 INVENTORY_PAGE_SIZE = 500
 MAX_INVENTORY_PAGES = 200
 
@@ -160,6 +164,7 @@ class BrickLinkClient:
                 token_secret=self._token_secret,
             ),
             "Accept": "application/json",
+            "User-Agent": USER_AGENT,
         }
         try:
             async with self._session.get(

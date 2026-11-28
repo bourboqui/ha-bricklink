@@ -168,3 +168,13 @@ async def test_connection_error(
     aioclient_mock.get(re.compile(f"{BASE}/orders.*"), exc=TimeoutError())
     with pytest.raises(MarketplaceConnectionError):
         await _client(hass).async_validate()
+
+
+def test_user_agent_version_matches_manifest() -> None:
+    manifest = json.loads(
+        (
+            Path(__file__).parents[1] / "custom_components/bricklink/manifest.json"
+        ).read_text()
+    )
+    assert manifest["version"] == client_mod.VERSION
+    assert client_mod.USER_AGENT.startswith(f"ha-bricklink/{manifest['version']} ")
