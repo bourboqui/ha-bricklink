@@ -1,0 +1,7 @@
+{
+  "meta": {"code": 200, "message": "OK", "description": "OK"},
+  "data": [
+    {"inventory_id": 1, "item": {"no": "3001", "type": "PART"}, "color_id": 5, "quantity": 100, "new_or_used": "N", "unit_price": "0.0500", "my_cost": "0.0100", "is_stock_room": false},
+    {"inventory_id": 2, "item": {"no": "3002", "type": "PART"}, "color_id": 11, "quantity": 7, "new_or_used": "U", "unit_price": "0.2000", "my_cost": "", "is_stock_room": true, "stock_room_id": "A"}
+  ]
+}

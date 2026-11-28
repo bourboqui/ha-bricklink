@@ -1,0 +1,140 @@
+# BrickLink for Home Assistant
+
+Brings your BrickLink store into Home Assistant: open orders, what is waiting
+to be picked or shipped, orders you placed as a buyer, and your inventory's
+size, listed value and cost basis. It only reads data. What you do with it
+(dashboards, notifications, automations) is up to you.
+
+> **Not affiliated with BrickLink, Brick Owl or the LEGO Group.** BrickLink is
+> a trademark of the LEGO Group. LEGO is a trademark of the LEGO Group, which
+> does not sponsor, authorize or endorse this project.
+
+A sibling integration, [Brick Owl for Home Assistant](https://github.com/bourboqui/ha-brickowl),
+offers the same sensors for Brick Owl stores.
+
+## Installation
+
+### HACS (recommended)
+
+1. In HACS, open the menu (⋮) → **Custom repositories**, add
+   `https://github.com/bourboqui/ha-bricklink` as an **Integration**.
+   (Once this repository is in the HACS default list, you can skip this step
+   and just search for "BrickLink".)
+2. Install **BrickLink** and restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration → BrickLink**.
+
+### Manual
+
+Copy `custom_components/bricklink` into your Home Assistant
+`config/custom_components/` folder and restart.
+
+## Getting API credentials
+
+The integration needs the four OAuth values from BrickLink's
+[API consumer registration page](https://www.bricklink.com/v2/api/register_consumer.page)
+(you must be a seller):
+
+| Field           | Where it comes from              |
+|-----------------|----------------------------------|
+| Consumer key    | Shown after you register         |
+| Consumer secret | Shown after you register         |
+| Token value     | Created when you add an access token |
+| Token secret    | Created when you add an access token |
+
+**IP address.** BrickLink asks for an IP address when you create the access
+token, and may only accept requests from that address. Enter the public IP
+your Home Assistant connects from. If that IP changes (for example on a home
+connection without a static IP), BrickLink may start rejecting requests and
+Home Assistant will ask you to re-authenticate. *Whether BrickLink enforces
+this, and whether `0.0.0.0` is accepted as "any address", has not been
+confirmed yet; check BrickLink's API terms before relying on it.*
+
+## Sensors
+
+All entities belong to one service device named after the store. Every entity
+can be disabled; those marked *off* start disabled and can be turned on in the
+entity settings.
+
+### Orders you received
+
+| Sensor | Default | Notes |
+|---|---|---|
+| Open orders | on | Attributes: `by_status` counts and an `orders` list (ID, status, date, lots, pieces, subtotal; up to 50, newest first) |
+| Open order lots / pieces | on | |
+| Open order value | on | Sum of order subtotals |
+| Orders to pick | on | With `orders` list |
+| Lots to pick / Pieces to pick | on | |
+| Value to pick | off | |
+| Orders to ship | on | With `orders` list |
+| Lots to ship / Pieces to ship | on | |
+| Value to ship | off | |
+| Latest open order | on | Timestamp of the newest open order; `order_id` attribute. Changes when a new order arrives |
+| Oldest order to ship | on | Timestamp, handy for "ship within N days" reminders |
+| Oldest order to pick | off | |
+| Orders *STATUS* | off | One per status in your mapping |
+
+### Orders you placed (inbound)
+
+| Sensor | Default |
+|---|---|
+| Inbound orders (with `by_status` and `orders`) | on |
+| Inbound lots / pieces / value | off |
+
+### Inventory
+
+| Sensor | Default | Notes |
+|---|---|---|
+| Inventory lots / pieces | on | |
+| Inventory value | on | Quantity × listed unit price |
+| Inventory cost basis | on | Quantity × *My Cost*; `lots_with_cost` attribute |
+| New / used pieces in inventory | off | |
+| Unlisted lots / pieces | off | Lots in your stockroom |
+
+### Buttons
+
+**Refresh orders** and **Refresh inventory** fetch fresh data immediately.
+
+No buyer names, addresses or emails are read into Home Assistant.
+
+## Options
+
+Open **Settings → Devices & services → BrickLink → Configure**:
+
+| Option | Default | |
+|---|---|---|
+| Order poll interval | 10 min | Minimum 5 |
+| Inventory poll interval | 60 min | Minimum 30 |
+| Open order statuses | PENDING, UPDATED, PROCESSING, READY, PAID, PACKED | |
+| To pick statuses | PAID | |
+| To ship statuses | PROCESSING, PACKED | |
+| Track inbound orders | on | Turn off if you never buy, to save API calls |
+| Inbound order statuses | PENDING … SHIPPED | |
+
+The default pick/ship mapping reflects one seller's workflow; adjust it to
+match yours.
+
+## API usage
+
+BrickLink allows 5,000 calls a day. One order refresh costs one call (two with
+inbound tracking); one inventory refresh costs one call per 500 lots. At the
+defaults that is about 300 calls a day for a store under 500 lots.
+
+Only orders that are not *filed* on BrickLink are read, so filing finished
+orders keeps the responses small.
+
+## Troubleshooting
+
+* **Re-authentication requested:** BrickLink rejected the credentials; see
+  the IP address note above.
+* **Inbound sensors unavailable:** the buyer-orders request failed; the log
+  says why. The store sensors keep working.
+* Download diagnostics from the integration page when opening an issue.
+  They contain counts and settings only, never credentials.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[Apache 2.0](LICENSE).

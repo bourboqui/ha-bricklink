@@ -1,0 +1,65 @@
+"""Constants for the BrickLink integration.
+
+Marketplace-specific values live here and in marketplace.py; every other
+module under custom_components/ is identical to its ha-brickowl twin.
+"""
+
+from __future__ import annotations
+
+from typing import Final
+
+from .api import ORDER_STATUSES as API_ORDER_STATUSES
+
+DOMAIN: Final = "bricklink"
+MARKETPLACE_NAME: Final = "BrickLink"
+ATTRIBUTION: Final = "Data provided by BrickLink (https://www.bricklink.com)"
+
+# Credentials stored in the config entry, in form order. True = secret.
+CREDENTIAL_FIELDS: Final[tuple[tuple[str, bool], ...]] = (
+    ("consumer_key", False),
+    ("consumer_secret", True),
+    ("token_value", False),
+    ("token_secret", True),
+)
+# Which credential identifies the account (hashed into the unique ID).
+ACCOUNT_ID_FIELD: Final = "token_value"
+
+# Options (identical keys in both integrations).
+CONF_ORDERS_INTERVAL: Final = "orders_interval"
+CONF_INVENTORY_INTERVAL: Final = "inventory_interval"
+CONF_FETCH_INBOUND: Final = "fetch_inbound"
+CONF_OPEN_STATUSES: Final = "open_statuses"
+CONF_TO_PICK_STATUSES: Final = "to_pick_statuses"
+CONF_TO_SHIP_STATUSES: Final = "to_ship_statuses"
+CONF_INBOUND_STATUSES: Final = "inbound_statuses"
+
+# Poll intervals in minutes.
+DEFAULT_ORDERS_INTERVAL: Final = 10
+MIN_ORDERS_INTERVAL: Final = 5
+DEFAULT_INVENTORY_INTERVAL: Final = 60
+MIN_INVENTORY_INTERVAL: Final = 30
+MAX_INTERVAL: Final = 1440
+
+ORDER_STATUSES: Final[tuple[str, ...]] = API_ORDER_STATUSES
+
+# Default status mapping. PAID and PACKED are unconfirmed against live data.
+DEFAULT_OPEN_STATUSES: Final[tuple[str, ...]] = (
+    "PENDING",
+    "UPDATED",
+    "PROCESSING",
+    "READY",
+    "PAID",
+    "PACKED",
+)
+DEFAULT_TO_PICK_STATUSES: Final[tuple[str, ...]] = ("PAID",)
+DEFAULT_TO_SHIP_STATUSES: Final[tuple[str, ...]] = ("PROCESSING", "PACKED")
+# Orders I placed as a buyer that have not arrived yet.
+DEFAULT_INBOUND_STATUSES: Final[tuple[str, ...]] = (
+    "PENDING",
+    "UPDATED",
+    "PROCESSING",
+    "READY",
+    "PAID",
+    "PACKED",
+    "SHIPPED",
+)
