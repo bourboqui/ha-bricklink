@@ -21,6 +21,12 @@ CREDENTIAL_FIELDS: Final[tuple[tuple[str, bool], ...]] = (
     ("token_value", False),
     ("token_secret", True),
 )
+# Where users get their credentials; linked from the setup form.
+CREDENTIALS_URL: Final = "https://www.bricklink.com/v2/api/register_consumer.page"
+# BrickLink ties access tokens to an IP address, so the setup form shows the
+# public IP Home Assistant reaches the internet from.
+SHOW_PUBLIC_IP: Final = True
+
 # Which credential identifies the account (hashed into the unique ID).
 ACCOUNT_ID_FIELD: Final = "token_value"
 
