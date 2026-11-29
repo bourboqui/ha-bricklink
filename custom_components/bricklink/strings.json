@@ -60,7 +60,9 @@
   "entity": {
     "button": {
       "refresh_orders": { "name": "Refresh orders" },
-      "refresh_inventory": { "name": "Refresh inventory" }
+      "refresh_inventory": { "name": "Refresh inventory" },
+      "show_all_sensors": { "name": "Show all sensors" },
+      "hide_optional_sensors": { "name": "Hide optional sensors" }
     },
     "sensor": {
       "open_orders": { "name": "Open orders" },
