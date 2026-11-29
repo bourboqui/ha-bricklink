@@ -169,8 +169,12 @@ orders keeps the responses small.
   the IP address note above.
 * **Inbound sensors unavailable:** the buyer-orders request failed; the log
   says why. The store sensors keep working.
-* Download diagnostics from the integration page when opening an issue.
-  They contain counts and settings only, never credentials.
+* To report a bug or ask for a feature, [open an issue](https://github.com/bourboqui/ha-bricklink/issues/new/choose)
+  and fill in the form. Home Assistant's log page also links there from this
+  integration's errors. Attach diagnostics (integration page → ⋮ →
+  **Download diagnostics**); they contain counts and settings only, never
+  credentials. Issues are public, so remove customer details from anything
+  you paste.
 
 ## Contributing
 
