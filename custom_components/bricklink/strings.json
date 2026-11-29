@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect your BrickLink store",
-        "description": "Enter the four OAuth credentials from the BrickLink API consumer registration page. When you register the access token, allow the IP address Home Assistant connects from.",
+        "description": "Enter the four OAuth credentials from BrickLink's [API consumer registration page]({credentials_url}).\n\nWhen you add the access token there, enter this IP address, the one Home Assistant reaches the internet from: **{public_ip}**. If you already have a token, check it lists the same address.",
         "data": {
           "consumer_key": "Consumer key",
           "consumer_secret": "Consumer secret",
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Re-enter BrickLink credentials",
-        "description": "BrickLink rejected the stored credentials. Enter the current ones.",
+        "description": "BrickLink rejected the stored credentials. Enter the current ones from the [API consumer registration page]({credentials_url}).\n\nIf Home Assistant's IP address has changed, create a new access token for its current address: **{public_ip}**.",
         "data": {
           "consumer_key": "[%key:component::bricklink::config::step::user::data::consumer_key%]",
           "consumer_secret": "[%key:component::bricklink::config::step::user::data::consumer_secret%]",

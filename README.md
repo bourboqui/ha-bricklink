@@ -14,14 +14,28 @@ offers the same sensors for Brick Owl stores.
 
 ## Installation
 
-### HACS (recommended)
+### From the Home Assistant marketplace
 
-1. In HACS, open the menu (⋮) → **Custom repositories**, add
-   `https://github.com/bourboqui/ha-bricklink` as an **Integration**.
-   (Once this repository is in the HACS default list, you can skip this step
-   and just search for "BrickLink".)
-2. Install **BrickLink** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration → BrickLink**.
+1. Copy this repository link (GitHub shows a copy button at the right of the box):
+
+   ```text
+   https://github.com/bourboqui/ha-bricklink
+   ```
+
+2. In Home Assistant, go to **Settings → Marketplace**, choose **Add from
+   link**, and paste the link.
+3. Search the marketplace for **BrickLink**, open it and click **Install**.
+4. The setup form opens. Enter the four credentials (see below) and submit.
+
+If the form does not open, restart Home Assistant (**Settings → ⋮ → Restart
+Home Assistant**), then go to **Settings → Devices & services → Add
+integration → BrickLink**.
+
+### HACS
+
+In HACS, open the menu (⋮) → **Custom repositories**, add the link above as
+an **Integration**, download **BrickLink**, restart Home Assistant, then add it
+under **Settings → Devices & services**.
 
 ### Manual
 
@@ -41,13 +55,19 @@ The integration needs the four OAuth values from BrickLink's
 | Token value     | Created when you add an access token |
 | Token secret    | Created when you add an access token |
 
+The setup form links straight to that page.
+
 **IP address.** BrickLink asks for an IP address when you create the access
-token, and may only accept requests from that address. Enter the public IP
-your Home Assistant connects from. If that IP changes (for example on a home
-connection without a static IP), BrickLink may start rejecting requests and
-Home Assistant will ask you to re-authenticate. *Whether BrickLink enforces
-this, and whether `0.0.0.0` is accepted as "any address", has not been
-confirmed yet; check BrickLink's API terms before relying on it.*
+token, and may only accept requests from that address. The setup form shows
+the public IP Home Assistant connects from, so you can enter it there or check
+an existing token against it. To find it, the form makes one request to
+[ipify](https://www.ipify.org) when it opens; nothing else is sent.
+
+If that IP changes (for example on a home connection without a static IP),
+BrickLink may start rejecting requests and Home Assistant will ask you to
+re-authenticate; the re-authentication form shows the new address. *Whether
+BrickLink enforces this, and whether `0.0.0.0` is accepted as "any address",
+has not been confirmed yet.*
 
 ## Sensors
 
