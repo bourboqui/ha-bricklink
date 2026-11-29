@@ -1,0 +1,15 @@
+{
+  "meta": {"code": 200, "message": "OK", "description": "OK"},
+  "data": [
+    {
+      "order_id": 80000001,
+      "date_ordered": "2026-11-15T08:00:00.000Z",
+      "seller_name": "example-other-seller",
+      "total_count": 40,
+      "unique_count": 6,
+      "status": "SHIPPED",
+      "cost": {"currency_code": "EUR", "subtotal": "20.0000", "grand_total": "25.0000"},
+      "disp_cost": {"currency_code": "USD", "subtotal": "21.5000", "grand_total": "26.9000"}
+    }
+  ]
+}

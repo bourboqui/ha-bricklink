@@ -1,0 +1,35 @@
+{
+  "meta": {"code": 200, "message": "OK", "description": "OK"},
+  "data": [
+    {
+      "order_id": 90000001,
+      "date_ordered": "2026-11-20T15:04:05.000Z",
+      "date_status_changed": "2026-11-21T09:00:00.000Z",
+      "seller_name": "example-seller",
+      "store_name": "Example Store",
+      "buyer_name": "example-buyer-1",
+      "total_count": 12,
+      "unique_count": 3,
+      "status": "PAID",
+      "payment": {"method": "Example", "currency_code": "USD", "date_paid": "2026-11-20T15:10:00.000Z", "status": "Received"},
+      "cost": {"currency_code": "USD", "subtotal": "10.5000", "grand_total": "15.5000"},
+      "disp_cost": {"currency_code": "USD", "subtotal": "10.5000", "grand_total": "15.5000"}
+    },
+    {
+      "order_id": 90000002,
+      "date_ordered": "2026-11-22T10:00:00.000Z",
+      "date_status_changed": "2026-11-22T10:00:00.000Z",
+      "buyer_name": "example-buyer-2",
+      "total_count": 1,
+      "unique_count": 1,
+      "status": "PACKED",
+      "cost": {"currency_code": "USD", "subtotal": "0.2500", "grand_total": "4.2500"}
+    },
+    {
+      "order_id": 90000003,
+      "date_ordered": "2026-11-01T10:00:00.000Z",
+      "status": "COMPLETED",
+      "cost": {"currency_code": "USD", "subtotal": "1.0000", "grand_total": "1.0000"}
+    }
+  ]
+}
