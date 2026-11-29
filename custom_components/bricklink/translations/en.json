@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect your BrickLink store",
-        "description": "Enter the four OAuth credentials from BrickLink's [API consumer registration page]({credentials_url}).\n\nWhen you add the access token there, enter this IP address, the one Home Assistant reaches the internet from: **{public_ip}**. If you already have a token, check it lists the same address.",
+        "description": "Enter the four OAuth credentials from BrickLink's [API consumer registration page]({credentials_url}).\n\nWhen you add the access token there, enter this IP address, the one Home Assistant reaches the internet from: **{public_ip}**. If you already have a token, check it lists the same address.\n\nLEGO\u00ae is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.",
         "data": {
           "consumer_key": "Consumer key",
           "consumer_secret": "Consumer secret",

@@ -6,8 +6,9 @@ size, listed value and cost basis. It only reads data. What you do with it
 (dashboards, notifications, automations) is up to you.
 
 > **Not affiliated with BrickLink, Brick Owl or the LEGO Group.** BrickLink is
-> a trademark of the LEGO Group. LEGO is a trademark of the LEGO Group, which
-> does not sponsor, authorize or endorse this project.
+> a trademark of the LEGO Group.
+>
+> LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.
 
 A sibling integration, [Brick Owl for Home Assistant](https://github.com/bourboqui/ha-brickowl),
 offers the same sensors for Brick Owl stores.
@@ -177,4 +178,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[Apache 2.0](LICENSE).
+[Apache 2.0](LICENSE). See [NOTICE](NOTICE) for trademark notices.
+
+LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.
