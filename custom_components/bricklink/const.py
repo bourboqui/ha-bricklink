@@ -14,12 +14,13 @@ DOMAIN: Final = "bricklink"
 MARKETPLACE_NAME: Final = "BrickLink"
 ATTRIBUTION: Final = "Data provided by BrickLink (https://www.bricklink.com)"
 
-# Credentials stored in the config entry, in form order. True = secret.
-CREDENTIAL_FIELDS: Final[tuple[tuple[str, bool], ...]] = (
-    ("consumer_key", False),
-    ("consumer_secret", True),
-    ("token_value", False),
-    ("token_secret", True),
+# Credentials stored in the config entry, in form order. All are masked in
+# the forms and redacted from diagnostics.
+CREDENTIAL_FIELDS: Final[tuple[str, ...]] = (
+    "consumer_key",
+    "consumer_secret",
+    "token_value",
+    "token_secret",
 )
 # Where users get their credentials; linked from the setup form.
 CREDENTIALS_URL: Final = "https://www.bricklink.com/v2/api/register_consumer.page"
@@ -27,7 +28,8 @@ CREDENTIALS_URL: Final = "https://www.bricklink.com/v2/api/register_consumer.pag
 # public IP Home Assistant reaches the internet from.
 SHOW_PUBLIC_IP: Final = True
 
-# Which credential identifies the account (hashed into the unique ID).
+# Which credential identifies the account. Hashed into the config entry's
+# unique ID, which only detects duplicate setups; entities use the entry ID.
 ACCOUNT_ID_FIELD: Final = "token_value"
 
 # Options (identical keys in both integrations).
