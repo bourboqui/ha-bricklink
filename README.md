@@ -17,26 +17,31 @@ offers the same sensors for Brick Owl stores.
 
 ### From the Home Assistant marketplace
 
-1. Copy this repository link (GitHub shows a copy button at the right of the box):
+BrickLink is listed in the Home Assistant marketplace (HACS), so there is no
+link to add.
 
-   ```text
-   https://github.com/bourboqui/ha-bricklink
-   ```
+1. In Home Assistant, go to **Settings → Marketplace** (or open **HACS** on
+   older versions).
+2. Search for **BrickLink**, open it and click **Install** (**Download** in
+   HACS).
+3. Restart Home Assistant if asked (**Settings → ⋮ → Restart Home
+   Assistant**).
+4. Go to **Settings → Devices & services → Add integration → BrickLink**.
+   Enter the four credentials (see below) and submit.
 
-2. In Home Assistant, go to **Settings → Marketplace**, choose **Add from
-   link**, and paste the link.
-3. Search the marketplace for **BrickLink**, open it and click **Install**.
-4. The setup form opens. Enter the four credentials (see below) and submit.
+### If it doesn't show up in the search
 
-If the form does not open, restart Home Assistant (**Settings → ⋮ → Restart
-Home Assistant**), then go to **Settings → Devices & services → Add
-integration → BrickLink**.
+New listings can take a few hours to appear. Until then, add the repository
+by its link:
 
-### HACS
+```text
+https://github.com/bourboqui/ha-bricklink
+```
 
-In HACS, open the menu (⋮) → **Custom repositories**, add the link above as
-an **Integration**, download **BrickLink**, restart Home Assistant, then add it
-under **Settings → Devices & services**.
+* **Marketplace:** **Settings → Marketplace → Add from link**, paste the link,
+  then install as above.
+* **HACS:** open the menu (⋮) → **Custom repositories**, add the link as an
+  **Integration**, then download **BrickLink** as above.
 
 ### Manual
 
