@@ -22,6 +22,9 @@ CREDENTIAL_FIELDS: Final[tuple[str, ...]] = (
     "token_value",
     "token_secret",
 )
+# Non-secret fields asked for before the credentials, shown as plain text and
+# pre-filled on reauth. Entries missing one are sent to reauth.
+IDENTITY_FIELDS: Final[tuple[str, ...]] = ()
 # Where users get their credentials; linked from the setup form.
 CREDENTIALS_URL: Final = "https://www.bricklink.com/v2/api/register_consumer.page"
 # BrickLink ties access tokens to an IP address, so the setup form shows the
